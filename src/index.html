@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a4ea3">
+<title>Aparca en Alicante</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono.png">
+<meta name="apple-mobile-web-app-title" content="Aparca">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a4ea3'/%3E%3Cpath d='M11 25V7h7a6 6 0 0 1 0 12h-7' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<style>/*LEAFLET_CSS*/</style>
+<style>/*APP_CSS*/</style>
+</head>
+<body>
+<header>
+  <form id="buscador" role="search">
+    <span class="logo" aria-hidden="true">P</span>
+    <label class="oculto" for="destino">¿Adónde vas?</label>
+    <input id="destino" type="search" placeholder="Calle, sitio o ciudad" autocomplete="off" enterkeyhint="search">
+    <button type="submit">Buscar</button>
+  </form>
+  <button id="aqui" class="secundario" type="button">Cerca de mí</button>
+</header>
+
+<main>
+  <section id="zona-mapa" aria-label="Mapa">
+    <div id="mapa"></div>
+    <button id="esta-zona" type="button" hidden>Buscar en esta zona</button>
+  </section>
+
+  <section id="panel" aria-label="Aparcamientos">
+    <div class="cabecera">
+      <h1 id="resumen">¿Dónde quieres aparcar?</h1>
+      <p id="detalle" role="status">Pulsa «Cerca de mí» o escribe una dirección.</p>
+    </div>
+    <div class="controles">
+      <div class="chips" role="group" aria-label="Filtros">
+        <button type="button" data-filtro="libres" aria-pressed="false">Con plazas ahora</button>
+        <button type="button" data-filtro="gratis" aria-pressed="false">Gratis</button>
+        <button type="button" data-filtro="cubierto" aria-pressed="false">Cubierto</button>
+        <button type="button" data-filtro="pmr" aria-pressed="false">Movilidad reducida</button>
+      </div>
+      <label for="radio">Distancia
+        <select id="radio">
+          <option value="300">300 m</option>
+          <option value="600" selected>600 m</option>
+          <option value="1000">1 km</option>
+          <option value="2000">2 km</option>
+        </select>
+      </label>
+    </div>
+    <ol id="lista"></ol>
+    <div id="coche"></div>
+    <p class="nota">Las plazas libres son las que publica el <a href="https://movilidad.alicante.es/parkings" target="_blank" rel="noopener">Ayuntamiento de Alicante</a> de siete parkings; no indica a qué hora las mide. En la calle solo se sabe dónde se permite aparcar, no si hay hueco. La foto aérea no es en directo.</p>
+  </section>
+</main>
+<script>/*LEAFLET_JS*/</script>
+<script>/*APP_JS*/</script>
+</body>
+</html>
